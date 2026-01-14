@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle de Estoque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast-container"></div>
+<header class="topbar">
+  <div class="logo">📦 Controle de Estoque</div>
+  <button class="btn-add">+ Adicionar Produto</button>
+</header>
+
+<main class="container">
+  <h1>Dashboard</h1>
+
+  <div class="cards">
+    <div class="card"><span>Total de Produtos</span><strong id="cardTotalProdutos">0</strong></div>
+    <div class="card"><span>Categorias</span><strong id="cardCategorias">0</strong></div>
+    <div class="card"><span>Itens Zerados</span><strong id="cardItensFalta">0</strong></div>
+    <div class="card"><span>Movimentações</span><strong id="cardEntradasMes">0</strong></div>
+  </div>
+
+  <div class="card" style="margin-top: 30px;">
+    <h3>📊 Status do Estoque</h3>
+    <canvas id="graficoStatus" height="120"></canvas>
+  </div>
+
+  <div class="dashboard-linha">
+
+    <div class="painel-principal">
+      <div class="card">
+        <h3>📦 Produtos</h3>
+
+        <div class="linha-filtros">
+            <div class="filtros">
+
+            <input 
+            id="buscaProduto" 
+            type="text" 
+            placeholder="🔍 Buscar produto ou categoria..."
+            class="input-busca"
+            >
+
+            <select id="filtroStatus">
+            <option value="">Todos</option>
+            <option value="ok">OK</option>
+            <option value="baixo">Baixo</option>
+            <option value="critico">Crítico</option>
+            </select>
+
+        </div>
+
+    <button class="btn-exportar" onclick="exportarEstoque()">📥 Exportar</button>
+    </div>
+
+
+
+        <div class="tabela-container">
+            <table class="tabela-produtos">
+                <thead>
+                    <tr>
+                        <th onclick="ordenarTabela('nome')">Produto ⬍</th>
+                        <th onclick="ordenarTabela('categoria')">Categoria ⬍</th>
+                        <th onclick="ordenarTabela('quantidade')">Qtd ⬍</th>
+                        <th onclick="ordenarTabela('status')">Status ⬍</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+            <tbody></tbody>   
+            </table>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="alertas-card">
+        <h3>🚨 Alertas</h3>
+        <div id="listaAlertas"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="historico">
+    <div class="historico-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>📜 Histórico de Movimentações</h3>
+        <button onclick="limparHistorico()">🗑️ Limpar</button>
+      </div>
+      <input 
+        type="text" 
+        id="buscaHistorico" 
+        placeholder="🔍 Buscar no histórico..." 
+        class="input-busca-historico"
+        >
+
+        <div class="historico-container">
+        <div id="listaHistorico"></div>
+        </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal" id="modalProduto">
+  <div class="modal-conteudo">
+    <h3 id="tituloModal">Produto</h3>
+
+    <div class="campo">
+      <label for="nomeProduto">Nome do produto</label>
+      <input id="nomeProduto" placeholder="Nome">
+    </div>
+
+    <div class="campo">
+      <label for="categoriaProduto">Categoria</label>
+      <select id="categoriaProduto">
+        <option value="">Selecione a categoria</option>
+        <option value="Tubulação">Tubulação</option>
+        <option value="Esponjoso">Esponjoso</option>
+        <option value="Parafusos">Parafusos</option>
+        <option value="Capacitor">Capacitor</option>
+        <option value="Componentes elétricos">Componentes elétricos</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="minimoProduto">Estoque mínimo</label>
+      <input id="minimoProduto" type="number" placeholder="Ex: 100">
+    </div>
+
+    <div class="campo">
+      <label for="quantidadeInicial">Quantidade inicial</label>
+      <input id="quantidadeInicial" type="number" placeholder="Ex: 50">
+    </div>
+
+    <div class="campo">
+      <label for="quantidadeAtual">Estoque atual</label>
+      <input id="quantidadeAtual" type="number" disabled>
+    </div>
+
+    <div class="modal-botoes">
+      <button onclick="fecharModal()">Cancelar</button>
+      <button onclick="salvarProduto()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MOVIMENTAÇÃO -->
+<div class="modal" id="modalMovimentar">
+  <div class="modal-conteudo">
+    <h3 id="tituloMovimento">Movimentar</h3>
+    <input id="quantidadeMovimento" type="number" placeholder="Quantidade">
+    <div class="modal-botoes">
+      <button onclick="fecharModalMovimento()">Cancelar</button>
+      <button onclick="confirmarMovimento()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
