@@ -1,6 +1,6 @@
 # 📦 Sistema de Controle de Estoque Web - v1.0
 
-Um sistema completo de controle de estoque desenvolvido em **HTML, CSS e JavaScript puro**, pensado para uso real em pequenas e médias empresas.
+Um sistema completo de controle de estoque desenvolvido em **HTML, CSS e JavaScript puro (Vanilla JS) com arquitetura modular**, pensado para uso real em pequenas e médias empresas.
 
 A aplicação permite gerenciar produtos, controlar entradas e saídas, acompanhar histórico de movimentações e visualizar indicadores em um dashboard.
 
@@ -15,7 +15,8 @@ A aplicação permite gerenciar produtos, controlar entradas e saídas, acompanh
 * 📊 Dashboard com indicadores e gráfico
 * ⚠️ Status automático do estoque (OK, Baixo, Crítico)
 * 💾 Persistência de dados usando LocalStorage
-* 📤 Exportação do estoque para Excel (CSV) com formatação automática
+* 📤 Exportação do estoque para Excel (.xlsx) com múltiplas abas e formatação automática
+* 📊 Geração automática de planilha Excel com 3 abas: Estoque, Histórico e Resumo
 * 📜 Listas com scroll para não estourar a tela
 * 🔔 Feedback visual com notificações (toast)
 
@@ -37,6 +38,7 @@ A aplicação permite gerenciar produtos, controlar entradas e saídas, acompanh
 * JavaScript (Vanilla JS)
 * Chart.js
 * LocalStorage 
+* ExcelJS
 
 ---
 
@@ -57,12 +59,59 @@ git clone https://github.com/luisboaventura/sistema-controle-estoque.git
 ## 📁 Estrutura do Projeto
 
 ```
-/controle-estoque
+/sistema-controle-estoque
  ├── index.html
  ├── style.css
- ├── script.js
+ ├── js/
+ │   ├── globals.js
+ │   ├── business.js
+ │   ├── storage.js
+ │   ├── dashboard.js
+ │   ├── grafico.js
+ │   ├── tabela.js
+ │   ├── produtos.js
+ │   ├── historico.js
+ │   ├── movimentacao.js
+ │   ├── exportar.js
+ │   ├── ui.js
+ │   └── dom.js
  └── assets/
+ 
 ```
+
+---
+
+## 🧠 Arquitetura do Projeto
+
+O projeto foi organizado em módulos por responsabilidade, simulando a arquitetura de uma aplicação real:
+
+business.js → Regras de negócio (ex: cálculo de status)
+
+storage.js → Persistência no LocalStorage
+
+produtos.js → CRUD de produtos
+
+movimentacao.js → Entrada e saída de estoque
+
+historico.js → Registro e exibição de movimentações
+
+tabela.js → Renderização, filtros e ordenação
+
+dashboard.js → Indicadores e alertas
+
+grafico.js → Gráfico de status do estoque
+
+exportar.js → Exportação Excel com múltiplas abas
+
+ui.js → Feedback visual (toast)
+
+dom.js → Centralização dos seletores de DOM
+
+globals.js → Estado global da aplicação
+
+script.js → Orquestrador e inicialização do sistema
+
+Essa organização facilita manutenção, escalabilidade e testes futuros.
 
 ---
 
